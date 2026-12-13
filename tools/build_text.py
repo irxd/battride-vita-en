@@ -178,6 +178,9 @@ def build(out):
             n += 1
     (out / FONT).parent.mkdir(parents=True, exist_ok=True)
     (out / FONT).write_bytes(bytes(fnt.data))
+    (out / font.TEXTURE).parent.mkdir(parents=True, exist_ok=True)
+    (out / font.TEXTURE).write_bytes(font.english_texture(game_file(FONT).read_bytes(),
+                                                          game_file(font.TEXTURE).read_bytes()))
     unused = set(tr) - b.used
     report = ROOT / 'build/text_report.txt'
     report.parent.mkdir(parents=True, exist_ok=True)

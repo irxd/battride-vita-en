@@ -100,8 +100,11 @@ rectangle and draws the English with Windows fonts (Impact, Arial, Times), re-en
       two orange tags in riderroadresult_01 and one label in ResultChallenge2 Parameter_CO (no layout uses them), 秒 in result 0192, stylised finisher kanji in result effects (artwork)
 - [x] Movies (`tools/build_movies.py`, cues in `text/movies/*.json`, no Japanese stored): 42 of 61 movies have
       burned-in subtitles (none in the string tables). 3 story chapter movies (etc/CHP_*, 'Speaker「line」' on a
-      black bar) and 39 mission movies (small centred text) are re-rendered: each English cue covers the Japanese
-      (black bar / dark rounded box) via ffmpeg overlay, re-encoded with h264_nvenc (Main@3.1, B-frames, GOP 30,
+      black bar) and 39 mission movies (small centred text) are re-rendered: story chapters cover the Japanese with
+      a black bar via ffmpeg overlay; mission movies erase it (v0.1.3, `tools/movie_msn.py`: per-line glyph mask from
+      the pixels that stay bright while the picture moves, filled from the surroundings) and draw the English with the
+      game's font and a thin outline (user choice over a dark box, soft blur or shade). Narration on black keeps its
+      colour and fades with the original. Re-encoded with h264_nvenc (Main@3.1, B-frames, GOP 30,
       ~1 Mbps, moov first, audio copied; h264_mf/amf/qsv fail in the bundled ffmpeg). Opening/Ending have no
       subtitles. Release impact: the re-encoded movies are ~129 MB, so their xdelta patches are about that size.
 - [x] Movies play in-game on the Vita (v0.1.1 test). That test showed Japanese around the English: the first cue pass

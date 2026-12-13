@@ -122,12 +122,12 @@ to `ur0:shell/db/app.db` and restart the Vita.
 
 ## Screenshots
 
-Taken on a real PS Vita (game version 1.02).
+Taken on a real PS Vita (game version 1.02), except the movie subtitle, which is a frame from the patched movie.
 
 <table>
 <tr><td><img src="docs/screenshots/01-main-menu.png" alt="Main menu"><br><sub>Main menu</sub></td><td><img src="docs/screenshots/04-story-scene.png" alt="Story scene"><br><sub>Story scene</sub></td><td><img src="docs/screenshots/08-unlock.png" alt="Unlock message"><br><sub>Unlock message</sub></td></tr>
 <tr><td><img src="docs/screenshots/02-battle-dialogue.png" alt="Battle dialogue"><br><sub>Battle dialogue</sub></td><td><img src="docs/screenshots/03-battle-objective.png" alt="Battle objective and kill counter"><br><sub>Battle objective and kill counter</sub></td><td><img src="docs/screenshots/06-tutorial.png" alt="Tutorial"><br><sub>Tutorial</sub></td></tr>
-<tr><td><img src="docs/screenshots/05-mission-confirm.png" alt="Mission settings and confirmation"><br><sub>Mission settings and confirmation</sub></td><td><img src="docs/screenshots/07-character-intro.png" alt="Character description while loading"><br><sub>Character description while loading</sub></td><td></td></tr>
+<tr><td><img src="docs/screenshots/05-mission-confirm.png" alt="Mission settings and confirmation"><br><sub>Mission settings and confirmation</sub></td><td><img src="docs/screenshots/07-character-intro.png" alt="Character description while loading"><br><sub>Character description while loading</sub></td><td><img src="docs/screenshots/09-movie-subtitle.png" alt="Movie with an English subtitle"><br><sub>Movie subtitle</sub></td></tr>
 </table>
 
 ---
@@ -149,7 +149,8 @@ See [CLAUDE.md](CLAUDE.md) for the local data layout and [PLAN.md](PLAN.md) for 
 python -P -X utf8 tools/build_text.py build     # text + font  -> build/rePatch/PCSG00675
 python -P tools/build_images.py                  # UI textures  -> build/rePatch/PCSG00675
 python -P tools/build_eboot.py                   # eboot text (text/eboot.json) -> build/.../eboot.bin
-python -P scripts/make_release.py 0.1.2          # both, then xdelta patches -> release/ and docs/patcher/patches/
+python -P tools/build_movies.py                  # movie subtitles (needs ffmpeg with h264_nvenc)
+python -P scripts/make_release.py 0.1.2          # all of these, then xdelta patches -> release/ and docs/patcher/patches/
 ```
 
 `make_release.py` needs `xdelta3` and the decrypted game (`scripts/decrypt_vita.ps1`). It makes one patch per

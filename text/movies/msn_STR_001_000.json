@@ -1,5 +1,6 @@
 {
  "style": "msn",
+ "color": [230, 12, 12],
  "cues": [
   {"start": 0.6, "end": 7.35, "box": [110, 186, 610, 229],
    "en": "Kamen Riders... as loathsome a lot as ever."},

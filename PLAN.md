@@ -33,6 +33,12 @@ patches, browser web patcher, optional English home-screen name.
 - **Font** (`tools/font.py`): `FOT-NewRodinPro-DB.fnt` has proportional ASCII already. For English the ASCII glyph
   records are scaled to **85%** (quad size, offsets, advance; same texture), which fits ~18% more text and stays
   legible (Vita3K screenshots). Space advance 4.5. The header size field does nothing.
+  **The game places every glyph quad by its top** and each atlas cell has its baseline 16 rows down, so only width,
+  offsets and advance are scaled in the .fnt; the height is squeezed inside the atlas (`font/vita/..._00.tex`,
+  towards the baseline). v0.1.2 scaled the quad height, which lifted all English ~2 px above the button icons and
+  Japanese text (seen on hardware). Fixed in v0.1.3.
+- **Quarter-size atlases:** several layouts (.ssa/SSAD) use 4x the Vita texture coordinates (kill counter, Rider
+  Road result). Check that scale before calling a label sheet unreferenced.
 - **Layout rules** in `tools/build_text.py`, checked in Vita3K:
   - A table's multi-line strings share one box: width = widest Japanese line in the table; large tables (20+
     multi-line strings) also share a line limit.
@@ -88,8 +94,10 @@ rectangle and draws the English with Windows fonts (Impact, Arial, Times), re-en
       カイガン!, rectangles chosen in code, so English stays in each measured word box), item pickup popups
       (_fpk/chr/cmn/effect.fpk 0230 health/finisher recovery, 0231 Rider Souls +100/+1000, Figure Obtained),
       秒 -> s on the result stat panels (result 0192)
-- [ ] Left as is: 6-7 px label atlases no SSAD layout references (menu 0305/0308, result 0306/0307/0308,
-      action 0201, common 0014), 秒 in result 0192, stylised finisher kanji in result effects (artwork)
+- [x] v0.1.3: ": Move" warp prompt (action 0055), kill-counter target (action 0201), Rider Road result screens
+      and the second result panel (loose textures in nativeVITA/ui/result)
+- [ ] Left as is: 6-7 px label atlases no layout references (menu 0305/0308, result 0306/0307/0308, common 0014),
+      two orange tags in riderroadresult_01 and one label in ResultChallenge2 Parameter_CO (no layout uses them), 秒 in result 0192, stylised finisher kanji in result effects (artwork)
 - [x] Movies (`tools/build_movies.py`, cues in `text/movies/*.json`, no Japanese stored): 33 of 61 movies have
       burned-in subtitles (none in the string tables). 3 story chapter movies (etc/CHP_*, 'Speaker「line」' on a
       black bar) and 30 mission movies (small centred text) are re-rendered: each English cue covers the Japanese

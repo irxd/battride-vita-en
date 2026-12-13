@@ -2,6 +2,17 @@
  "style": "msn",
  "cues": [
   {
+   "start": 4.367,
+   "end": 5.3,
+   "en": "Haah!",
+   "box": [
+    339,
+    348,
+    377,
+    365
+   ]
+  },
+  {
    "start": 6.567,
    "end": 10.667,
    "en": "Do you have the courage... to share a ride with a devil?",
@@ -21,6 +32,17 @@
     344,
     424,
     368
+   ]
+  },
+  {
+   "start": 24.4,
+   "end": 26.667,
+   "en": "Ngh!   Ugh!",
+   "box": [
+    316,
+    348,
+    400,
+    365
    ]
   }
  ]

@@ -98,9 +98,9 @@ rectangle and draws the English with Windows fonts (Impact, Arial, Times), re-en
       and the second result panel (loose textures in nativeVITA/ui/result)
 - [ ] Left as is: 6-7 px label atlases no layout references (menu 0305/0308, result 0306/0307/0308, common 0014),
       two orange tags in riderroadresult_01 and one label in ResultChallenge2 Parameter_CO (no layout uses them), 秒 in result 0192, stylised finisher kanji in result effects (artwork)
-- [x] Movies (`tools/build_movies.py`, cues in `text/movies/*.json`, no Japanese stored): 33 of 61 movies have
+- [x] Movies (`tools/build_movies.py`, cues in `text/movies/*.json`, no Japanese stored): 42 of 61 movies have
       burned-in subtitles (none in the string tables). 3 story chapter movies (etc/CHP_*, 'Speaker「line」' on a
-      black bar) and 30 mission movies (small centred text) are re-rendered: each English cue covers the Japanese
+      black bar) and 39 mission movies (small centred text) are re-rendered: each English cue covers the Japanese
       (black bar / dark rounded box) via ffmpeg overlay, re-encoded with h264_nvenc (Main@3.1, B-frames, GOP 30,
       ~1 Mbps, moov first, audio copied; h264_mf/amf/qsv fail in the bundled ffmpeg). Opening/Ending have no
       subtitles. Release impact: the re-encoded movies are ~129 MB, so their xdelta patches are about that size.
@@ -111,6 +111,10 @@ rectangle and draws the English with Windows fonts (Impact, Arial, Times), re-en
       any background and catches the fades. 12 missed lines added (BAT_028/040, MIN_003/005/007/009/011/015,
       STR_003_002, STR_004_002). msn/STR_000_000 and STR_001_000 (narration lines that build up) keep their
       hand-made times.
+- [x] v0.1.3: 30 more missed lines (user report on hardware): mostly shouts and grunts, plus "大丈夫か、本郷！"-type
+      lines at the start of STR_004_001. To check movies for leftovers, do not trust a brightness detector alone:
+      it misses dim grey text and merges consecutive lines on a static shot. Also look at the centre of the
+      subtitle rows (x 258..458, y 341..371) every 0.6 s outside existing cues, from the ORIGINAL movies
 - [x] Intro narration before Story Mode chapter 1 = movie msn/STR_000_000 (centred lines on black; the subtitle
       scan only looked at the bottom band): 4 cues; the villain's red narration in msn/STR_001_000: 6 cues.
       Ending = staff roll (kept Japanese like the credits table)

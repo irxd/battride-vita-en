@@ -1,5 +1,5 @@
 {
- "version": "0.1.2",
+ "version": "0.1.3",
  "titleId": "PCSG00675",
  "gameVersion": "1.02",
  "files": [
@@ -2603,8 +2603,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/_fpk/ui/action.fpk",
-    "size": 2702144,
-    "sha1": "bfc1db9d9f844ac1df884da31a03a535a2c95c4e"
+    "size": 2705008,
+    "sha1": "f9c3599e541c01ba18c882643f0940d02c3bea2b"
    }
   },
   {
@@ -2688,7 +2688,21 @@
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/font/FOT-NewRodinPro-DB.fnt",
     "size": 175923,
-    "sha1": "ae29247cb975ca6b0e9e8a3189d777d919891636"
+    "sha1": "c4f476b84e8e9e98446c975caca46e4b4a116b50"
+   }
+  },
+  {
+   "patch": "nativeVITA/font/vita/FOT-NewRodinPro-DB_00.tex.xdelta",
+   "source": {
+    "path": "nativeVITA/font/vita/FOT-NewRodinPro-DB_00.tex",
+    "origin": "app",
+    "size": 1048640,
+    "sha1": "249513c11fa00fe9f40ff3d499fed10869a81317"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/font/vita/FOT-NewRodinPro-DB_00.tex",
+    "size": 1048640,
+    "sha1": "8d1106ebdca8272fd063e5adf2fc80a8420e5a05"
    }
   },
   {
@@ -2702,7 +2716,7 @@
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/etc/CHP_000_000/movie_00.mp4",
     "size": 6108271,
-    "sha1": "38830ffd42426fe361be4ab94454c1aba70f170d"
+    "sha1": "3a51ab8f2cc98e13aa60a94829e0ff8ff57152d7"
    }
   },
   {
@@ -2716,7 +2730,7 @@
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/etc/CHP_000_001/movie_00.mp4",
     "size": 11246626,
-    "sha1": "820588dfd71c7533776bfb0446be3812b2a53a81"
+    "sha1": "daa8362ecc4fd86c8bf0fddcbde59b991d6da364"
    }
   },
   {
@@ -2730,7 +2744,21 @@
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/etc/CHP_001_000/movie_00.mp4",
     "size": 26532576,
-    "sha1": "a62dbe368b661f4eb51f0933a9d22f17e566cd4c"
+    "sha1": "e96d17218585b7fe4477d8c3392367d4bc898e8b"
+   }
+  },
+  {
+   "patch": "nativeVITA/movie/msn/BAT_013_000/movie_00.mp4.xdelta",
+   "source": {
+    "path": "nativeVITA/movie/msn/BAT_013_000/movie_00.mp4",
+    "origin": "app",
+    "size": 586178,
+    "sha1": "7e9e0ce276f7c8c73eb0d13475bea0a44130fbc3"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_013_000/movie_00.mp4",
+    "size": 640242,
+    "sha1": "6a656f05b54bc27859f64c8b20c67b693abda06d"
    }
   },
   {
@@ -2743,8 +2771,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_020_000/movie_00.mp4",
-    "size": 1363487,
-    "sha1": "e2f9c96970920fe92a208c00127d6f4c464a530c"
+    "size": 1359143,
+    "sha1": "a6c5b0779e9737877edec8be47af813bcdc52e1a"
    }
   },
   {
@@ -2757,8 +2785,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_020_001/movie_00.mp4",
-    "size": 1281563,
-    "sha1": "3eba7bc3edfa68b736e18e39182d78da517f0c81"
+    "size": 1280401,
+    "sha1": "db9d9b47d47b6968cd6257cff77ced04c7012724"
    }
   },
   {
@@ -2771,8 +2799,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_020_002/movie_00.mp4",
-    "size": 1279154,
-    "sha1": "3fe435b2324b546d552d77b8145096244af377ad"
+    "size": 1276812,
+    "sha1": "ce80cc9cd8c79a1a82dcd3eecc4b46ad81384fa5"
    }
   },
   {
@@ -2785,8 +2813,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_020_003/movie_00.mp4",
-    "size": 1327240,
-    "sha1": "bb14fc0143b94a2bafa7e51962ac642be2286bad"
+    "size": 1329635,
+    "sha1": "b87b64c5b4041257cf556bd220b3835553db1371"
    }
   },
   {
@@ -2799,8 +2827,78 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_028_000/movie_00.mp4",
-    "size": 946121,
-    "sha1": "a7d9e682fda5b5741a1fb02bccd3db0a9e0fa782"
+    "size": 947071,
+    "sha1": "b6e9098018e2bd2e447e0a043a55a9fa30f46138"
+   }
+  },
+  {
+   "patch": "nativeVITA/movie/msn/BAT_029_000/movie_00.mp4.xdelta",
+   "source": {
+    "path": "nativeVITA/movie/msn/BAT_029_000/movie_00.mp4",
+    "origin": "app",
+    "size": 718583,
+    "sha1": "9ed5a1651d65e15b16c00632547ced84ccd7ba08"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_029_000/movie_00.mp4",
+    "size": 651877,
+    "sha1": "58d2455207c85bdde09555d2634b28cb2566cb03"
+   }
+  },
+  {
+   "patch": "nativeVITA/movie/msn/BAT_029_001/movie_00.mp4.xdelta",
+   "source": {
+    "path": "nativeVITA/movie/msn/BAT_029_001/movie_00.mp4",
+    "origin": "app",
+    "size": 714783,
+    "sha1": "1f6540a3c590f293cc4f37aeea00507e0b3e5edf"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_029_001/movie_00.mp4",
+    "size": 624486,
+    "sha1": "81688239a93ac4365eb783411ee1474f654153b2"
+   }
+  },
+  {
+   "patch": "nativeVITA/movie/msn/BAT_029_002/movie_00.mp4.xdelta",
+   "source": {
+    "path": "nativeVITA/movie/msn/BAT_029_002/movie_00.mp4",
+    "origin": "app",
+    "size": 717507,
+    "sha1": "a1a28cafc4b9f465efc67feb49e4f392b7648672"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_029_002/movie_00.mp4",
+    "size": 642638,
+    "sha1": "e7bc820d24f70209a3ef117fa82dec1ee9a1612e"
+   }
+  },
+  {
+   "patch": "nativeVITA/movie/msn/BAT_029_003/movie_00.mp4.xdelta",
+   "source": {
+    "path": "nativeVITA/movie/msn/BAT_029_003/movie_00.mp4",
+    "origin": "app",
+    "size": 716675,
+    "sha1": "1ccd4230efd0a5192eb3a7e8be760bf942d8b5a0"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_029_003/movie_00.mp4",
+    "size": 634243,
+    "sha1": "73663891d4f1e2765ab950883667334197bf760d"
+   }
+  },
+  {
+   "patch": "nativeVITA/movie/msn/BAT_029_004/movie_00.mp4.xdelta",
+   "source": {
+    "path": "nativeVITA/movie/msn/BAT_029_004/movie_00.mp4",
+    "origin": "app",
+    "size": 712464,
+    "sha1": "bbf74c54c8c3c74b225eddb95069d1b359c9e952"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_029_004/movie_00.mp4",
+    "size": 662063,
+    "sha1": "5e651f2b34264a2e815105d22a4ac3ccde0006e9"
    }
   },
   {
@@ -2813,8 +2911,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_040_000/movie_00.mp4",
-    "size": 991939,
-    "sha1": "876c87d9f45f546109205e4a5be5a944c3e9b71e"
+    "size": 992334,
+    "sha1": "4b569fc0b626ef268deb427eea8730c05e70f2bb"
    }
   },
   {
@@ -2827,8 +2925,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_041_000/movie_00.mp4",
-    "size": 2994055,
-    "sha1": "53ba35a68194edc05aebf95b138a291cf0059bba"
+    "size": 2994960,
+    "sha1": "0ec510544044bb5aa593713614f58007d62d8ba7"
    }
   },
   {
@@ -2841,8 +2939,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_044_000/movie_00.mp4",
-    "size": 1137295,
-    "sha1": "cef07d2389653ae89e195e4e7397a5d8da217b6e"
+    "size": 1139352,
+    "sha1": "55444fa4601a8b88097527ad2b053d1865cee556"
    }
   },
   {
@@ -2855,8 +2953,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_044_001/movie_00.mp4",
-    "size": 1116922,
-    "sha1": "02364c2947a4dfe8f23422fa4f9eedbd49ee35fd"
+    "size": 1113001,
+    "sha1": "1cb64433744b47cac30aa6c405b1520eb7c2420c"
    }
   },
   {
@@ -2869,8 +2967,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_044_002/movie_00.mp4",
-    "size": 1066848,
-    "sha1": "ffc910f6ef435a053776b28f9356d02d2cb327f5"
+    "size": 1078107,
+    "sha1": "1fa60e289a7b5d24eb9121aec06fd9d778c5960e"
    }
   },
   {
@@ -2883,8 +2981,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_044_003/movie_00.mp4",
-    "size": 1139645,
-    "sha1": "838f9408ef56706a2098d0b30930afb0cae185e8"
+    "size": 1139508,
+    "sha1": "9c981dc89cd140672fb492d8594847239ddcbd4a"
    }
   },
   {
@@ -2897,8 +2995,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/BAT_044_005/movie_00.mp4",
-    "size": 1100092,
-    "sha1": "89f1e80b253c8270a0e0fad60231715475a83078"
+    "size": 1102515,
+    "sha1": "ca9ebd15a85bff283f3e979d25b7856f89bc9381"
    }
   },
   {
@@ -2911,8 +3009,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/MIN_001_000/movie_00.mp4",
-    "size": 7316699,
-    "sha1": "e70d65c002e9d4fede3d23af9ee5599aa0db6ae9"
+    "size": 7308516,
+    "sha1": "da286faca5517a47b6edf37f4b71a043ffebe059"
    }
   },
   {
@@ -2925,8 +3023,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/MIN_003_000/movie_00.mp4",
-    "size": 8002159,
-    "sha1": "0186e2963fd40e0206fb1204de175603c75ace35"
+    "size": 7998907,
+    "sha1": "89b6a293cd928e511542502ad7c92a2a6df8f546"
    }
   },
   {
@@ -2939,8 +3037,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/MIN_005_000/movie_00.mp4",
-    "size": 5644239,
-    "sha1": "1025e56a3d3a82945fba9eba15977af0449ae97c"
+    "size": 5638888,
+    "sha1": "d98c5d12178c235f6d5440eeff9071c441757dd8"
    }
   },
   {
@@ -2953,8 +3051,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/MIN_007_000/movie_00.mp4",
-    "size": 5445215,
-    "sha1": "4109368e0456373084ae4f671a7395b88328ffc6"
+    "size": 5448403,
+    "sha1": "5dfe5e1c6f28cd9a5013f65bcfd2b0539cfd23e9"
    }
   },
   {
@@ -2967,8 +3065,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/MIN_009_000/movie_00.mp4",
-    "size": 4627927,
-    "sha1": "4896103e5d1be5f3808c01c0b076afb9c9799d7a"
+    "size": 4626244,
+    "sha1": "05f279c6b5b3aa7524c13e2c0939ff21e8dcabfd"
    }
   },
   {
@@ -2981,8 +3079,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/MIN_011_000/movie_00.mp4",
-    "size": 6612216,
-    "sha1": "872f01443b1c51ad8d5089c5e83c413cc931f4c3"
+    "size": 6624706,
+    "sha1": "e271ec1d76625cccafdfa28286dc026076cc2b78"
    }
   },
   {
@@ -2995,8 +3093,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/MIN_013_000/movie_00.mp4",
-    "size": 4911725,
-    "sha1": "2ee502c53cd587b96f0b1a411135413d20ad8a6c"
+    "size": 4907672,
+    "sha1": "f1fe477fc9083ecf0601803dbfbbfa17cf46a3df"
    }
   },
   {
@@ -3009,8 +3107,22 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/MIN_015_000/movie_00.mp4",
-    "size": 4490494,
-    "sha1": "b478a6108d097a81bb1b77ce93cd1cdc76607449"
+    "size": 4481810,
+    "sha1": "ac1d2e41a285a758ac98bfe57d4921faea210be3"
+   }
+  },
+  {
+   "patch": "nativeVITA/movie/msn/REP_006_002/movie_00.mp4.xdelta",
+   "source": {
+    "path": "nativeVITA/movie/msn/REP_006_002/movie_00.mp4",
+    "origin": "app",
+    "size": 653135,
+    "sha1": "9f0258851d74eed893228cd9ba11557f2b7c27c0"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/movie/msn/REP_006_002/movie_00.mp4",
+    "size": 567062,
+    "sha1": "5f57e1f8db825f93afb405b4fd9081ff4a4b97bf"
    }
   },
   {
@@ -3023,8 +3135,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_000_000/movie_00.mp4",
-    "size": 675006,
-    "sha1": "10df3fe8ca9488e08c448ca4b9c99461152428d0"
+    "size": 860314,
+    "sha1": "a31269533eeeea39ac27b93d64d3f07fe25b710c"
    }
   },
   {
@@ -3037,8 +3149,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_001_000/movie_00.mp4",
-    "size": 5671354,
-    "sha1": "43c499afaacd35dc59c7d702526cf5e5ddf91ac5"
+    "size": 5760579,
+    "sha1": "a119301387d0d3dd46c872b00b62e46b836ad55a"
    }
   },
   {
@@ -3051,8 +3163,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_002_000/movie_00.mp4",
-    "size": 2859550,
-    "sha1": "06dc073109e7fbe26ad04c6602cef457fe3cc379"
+    "size": 2838801,
+    "sha1": "c004a71529dc468e736e676a62317420912caa4e"
    }
   },
   {
@@ -3065,8 +3177,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_003_000/movie_00.mp4",
-    "size": 981971,
-    "sha1": "279cd053e23b03243568909f937fbe9de00e7d80"
+    "size": 981508,
+    "sha1": "eaffb9a16bd3debabd62eb1ea449e5b39be6444e"
    }
   },
   {
@@ -3079,8 +3191,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_003_001/movie_00.mp4",
-    "size": 990089,
-    "sha1": "cde5e768fe572f7be4ee3569f788551a7e5ae91e"
+    "size": 983847,
+    "sha1": "b64ed1c8717c5c1f64d873f1e1382dbc9c13926c"
    }
   },
   {
@@ -3093,8 +3205,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_003_002/movie_00.mp4",
-    "size": 966143,
-    "sha1": "01c49828f99f5c21a41c82bea958260a2d1267f4"
+    "size": 977978,
+    "sha1": "a88e1b9d0c3ce4d4240b52c658b19325b1d8edb2"
    }
   },
   {
@@ -3107,8 +3219,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_003_003/movie_00.mp4",
-    "size": 965842,
-    "sha1": "cd25b48ce16b8139c5512bf391aadf181c539137"
+    "size": 967777,
+    "sha1": "4d1a6e774220bc78c1795eb99cb87756610bafbd"
    }
   },
   {
@@ -3121,8 +3233,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_003_004/movie_00.mp4",
-    "size": 962926,
-    "sha1": "9b2d40f61077a8eae64e5ae918cded044e57f57e"
+    "size": 963225,
+    "sha1": "aac000b18068bcc965335788b3bb8b8df5a5d324"
    }
   },
   {
@@ -3135,8 +3247,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_003_005/movie_00.mp4",
-    "size": 978567,
-    "sha1": "77f50d83b36a90bec08637952683c9a3bbfa349f"
+    "size": 971501,
+    "sha1": "04580872f40a92b8b690560f1c76ccf8153853e3"
    }
   },
   {
@@ -3149,8 +3261,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_004_000/movie_00.mp4",
-    "size": 2036128,
-    "sha1": "0fc853b4d366ae317717e93bda3d7d49bc97c49c"
+    "size": 2025493,
+    "sha1": "2150994c9c504939ef51d7e35fe72b90258a885d"
    }
   },
   {
@@ -3163,8 +3275,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_004_001/movie_00.mp4",
-    "size": 17148152,
-    "sha1": "29d5c874abe90cefd7e98421335146910ec917eb"
+    "size": 17133901,
+    "sha1": "1fc047b3c4003c357f2c5f0de78f637d37977d1f"
    }
   },
   {
@@ -3177,8 +3289,8 @@
    },
    "target": {
     "path": "rePatch/PCSG00675/nativeVITA/movie/msn/STR_004_002/movie_00.mp4",
-    "size": 7547298,
-    "sha1": "3f51c20d3c47a1d55b96abdf6f14ddb9c7f8202f"
+    "size": 7552355,
+    "sha1": "9d40a36b70517d4297b2ccee7fada46af5574ed8"
    }
   },
   {
@@ -3235,6 +3347,62 @@
     "path": "rePatch/PCSG00675/nativeVITA/ui/gadget/GadgetIbuki/textures/GadgetIbuki_CO.tex",
     "size": 131136,
     "sha1": "37b2ed7654f53b280ef3d4d9f3d59a3a673d518b"
+   }
+  },
+  {
+   "patch": "nativeVITA/ui/result/ResultBasic/textures/Result_CO.tex.xdelta",
+   "source": {
+    "path": "nativeVITA/ui/result/ResultBasic/textures/Result_CO.tex",
+    "origin": "app",
+    "size": 524352,
+    "sha1": "689722d7e2e3a75dfaac4bde654483607360fc6b"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/ui/result/ResultBasic/textures/Result_CO.tex",
+    "size": 524352,
+    "sha1": "a12a25cd695ab51d7dd5d5996f0228832c7a2356"
+   }
+  },
+  {
+   "patch": "nativeVITA/ui/result/ResultChallenge2/textures/Parameter_CO.tex.xdelta",
+   "source": {
+    "path": "nativeVITA/ui/result/ResultChallenge2/textures/Parameter_CO.tex",
+    "origin": "app",
+    "size": 2112,
+    "sha1": "14c5a95af56b436bf9998b722c5b62f304f62056"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/ui/result/ResultChallenge2/textures/Parameter_CO.tex",
+    "size": 2112,
+    "sha1": "b94112de4f459592fa7602e9aefcd05778c0547f"
+   }
+  },
+  {
+   "patch": "nativeVITA/ui/result/ResultChallenge2/textures/riderroadresult_01_CO.tex.xdelta",
+   "source": {
+    "path": "nativeVITA/ui/result/ResultChallenge2/textures/riderroadresult_01_CO.tex",
+    "origin": "app",
+    "size": 8256,
+    "sha1": "c18e43c485a8920051910ec3a46124d0b9652e7f"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/ui/result/ResultChallenge2/textures/riderroadresult_01_CO.tex",
+    "size": 8256,
+    "sha1": "cb86c014d083ffffb4919d4e00aba86469182c66"
+   }
+  },
+  {
+   "patch": "nativeVITA/ui/result/ResultChallenge2/textures/riderroadresult_02_CO.tex.xdelta",
+   "source": {
+    "path": "nativeVITA/ui/result/ResultChallenge2/textures/riderroadresult_02_CO.tex",
+    "origin": "app",
+    "size": 32832,
+    "sha1": "12b6cb5d245845901222f172240d55ecdb6a5467"
+   },
+   "target": {
+    "path": "rePatch/PCSG00675/nativeVITA/ui/result/ResultChallenge2/textures/riderroadresult_02_CO.tex",
+    "size": 32832,
+    "sha1": "885147b11329f3d5ea4982017c2d063ec903ce51"
    }
   }
  ]

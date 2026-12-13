@@ -387,7 +387,16 @@ SKILL = Style(font='arialbd.ttf', size=12, fill=(255, 130, 235), outline=(70, 0,
 SKILL_OFF = replace(SKILL, fill=(125, 125, 125), outline=(35, 35, 35))
 HUD_ROWS = ['Side Basshaa', 'Riders Defeated', 'Transcend!', 'Crimson Gauge', 'Beast Magic', 'Mirror World Gate',
             'Collecting Cell Medals', 'Key Item', 'Restricted']
+# kill-count target (ui/action.fpk 0201, a quarter of the SSAD 0190/0193 coordinates): '<name> wo ato <N> tai
+# gekiha!' -> '<name>: <N> to go!'
+TARGET = Style(font='tahomabd.ttf', size=8, fill=(255, 255, 255), outline=(30, 30, 30), ow=1, align='left', indent=0)
+TARGET_GOLD = replace(TARGET, fill=(255, 220, 70), outline=(30, 20, 0))
+TARGET_LABELS = labels(*grid(80, 0, 48, 8, [['Enemies'], ['Worms'], ['Riotroopers'], ['Shocker troops']], TARGET),
+                       ((40, 20, 46, 28), '', TARGET_GOLD),                  # rest of the Japanese left of txt1
+                       ((46, 20, 58, 28), ':', replace(TARGET_GOLD, align='center')),
+                       ((58, 20, 80, 28), 'to go!', TARGET_GOLD))
 HUD_EDITS = {
+    201: TARGET_LABELS,
     # the plain and the glowing version are drawn on top of each other: they must line up (layers)
     # 撃|破|! is three sprites (SSAD action/0135 tex_conp01-03 / tex_conp_eff01-03: x 0-56, 56-112, 112-136), drawn
     # side by side: the edges fall between 'Defe|ated|!'
@@ -409,6 +418,12 @@ HUD_EDITS = {
     331: labels(*grid(148, 392, 36, 12, [['Attack'], ['Guard'], ['Support']],
                       Style(font='arialbd.ttf', size=10, fill=(235, 235, 235)))),
 }
+
+# ": Move" prompt over a warp point (ui/action.fpk 0055): plain green and glowing white version; the button icon is
+# drawn by the game to the left of it
+MOVE = Style(font='arialbd.ttf', size=12, fill=(24, 130, 24))
+MOVE_GLOW = replace(MOVE, fill=(255, 255, 255), glow=(255, 255, 255), gr=1, glow_alpha=0.5)
+MOVE_PROMPT = labels(((1, 1, 37, 19), ': Move', MOVE), ((0, 20, 36, 39), ': Move', MOVE_GLOW))
 
 # main menu (ui/menu.fpk 0352): two columns of items (plain / highlighted), header 'Title' (408,536)-(560,568)
 MAIN = Style(font='arialbd.ttf', size=16, fill=(255, 255, 255), shadow=(2, 2, (120, 0, 10)), outline=(60, 0, 0),
@@ -492,7 +507,7 @@ PAUSE = [['Bonus Settings', 'Shop'], ['Custom Soundtrack', 'View Cards'], ['Skil
          ['Forms', 'View Skills'], ['Cards', 'Game Settings'], ['Change Figure', 'Buy Voices'], ['Buy BGM', None]]
 
 EDITS = {
-    'nativeVITA/_fpk/ui/action.fpk': {**{i: cutin(t) for i, t in CUTINS.items()}, **HUD_EDITS, 26: COMBO_WORDS},
+    'nativeVITA/_fpk/ui/action.fpk': {**{i: cutin(t) for i, t in CUTINS.items()}, **HUD_EDITS, 26: COMBO_WORDS, 55: MOVE_PROMPT},
     'nativeVITA/_fpk/chr/cmn/effect.fpk': {230: RECOVERY, 231: PICKUPS},
     'nativeVITA/_fpk/ui/result.fpk': {192: seconds},
     'nativeVITA/_fpk/ui/title.fpk': {4: notice},
@@ -539,6 +554,47 @@ EDITS = {
 }
 
 
+# Rider Road result screens (loose textures in ui/result). The layouts (.ssa) use 4x the Vita texture coordinates.
+ROAD = Style(font='tahomabd.ttf', size=8, fill=(255, 255, 255), outline=(60, 60, 60), ow=1)
+ROAD_SMALL = replace(ROAD, size=7)
+ROAD_LABELS = labels(
+    *[((96, y, 128, y + 8), f'Mission {n}', ROAD) for n, y in enumerate((0, 8, 16), 1)],       # ParameterUp Text1-3
+    *[((96, y, 124, y + 6), f'Mission {n}', ROAD_SMALL) for n, y in enumerate((28, 34, 40), 1)],  # rabelMission
+    ((44, 68, 92, 76), 'Bonus Mission', ROAD))
+ROAD_STATS = labels(*[((0, y0, 23, y1), t, replace(ROAD, align='left', indent=0)) for t, y0, y1 in
+                      (('HP', 0, 8), ('ATK', 8, 16), ('DEF', 16, 24), ('SP', 24, 32))])
+
+
+def ribbons(img):
+    """riderroadresult_02: the scrolling title of the two Rider Road windows. It is drawn as two 128x16 pieces side
+    by side (TitleL, TitleC): 'rai' ends the first and 'daa roodo <title>' starts the second. Each column of the text
+    area is repainted from the clean metal above and below it, then the English is drawn across the seam."""
+    boxes = []
+    for y, title, ink in ((120, 'Rider Road  Progress', (30, 32, 38)), (168, 'Rider Road  Results', (70, 35, 0))):
+        halves = ((108, y, 128, y + 16), (0, y + 16, 85, y + 32))
+        for x0, y0, x1, y1 in halves:
+            for x in range(x0, x1):
+                top, bottom = img.getpixel((x, y0 + 2)), img.getpixel((x, y1 - 3))
+                for k, yy in enumerate(range(y0 + 3, y1 - 3)):
+                    f = (k + 1) / (y1 - y0 - 5)
+                    img.putpixel((x, yy), tuple(round(a + (b - a) * f) for a, b in zip(top, bottom)))
+        text = render(title, Style(font='tahomabd.ttf', size=10, fill=ink))
+        width = sum(x1 - x0 for x0, _, x1, _ in halves)
+        if text.width > width - 4:
+            text = text.resize((width - 4, text.height), Image.LANCZOS)
+        strip = Image.new('RGBA', (width, 16))
+        strip.paste(text, ((width - text.width) // 2, (16 - text.height) // 2))
+        left = 0
+        for x0, y0, x1, y1 in halves:
+            img.alpha_composite(strip.crop((left, 0, left + x1 - x0, 16)), (x0, y0))
+            left += x1 - x0
+        boxes += halves
+    return boxes
+
+
+RESULT_DIR = 'nativeVITA/ui/result/'
+ROAD_DIR = RESULT_DIR + 'ResultChallenge2/textures/'
+
 # loose GXT files (nativeVITA/ui/gadget/*): per-rider battle gadgets
 GADGET = Style(font='timesbd.ttf', size=20, fill=(240, 240, 240), outline=(90, 0, 0), ow=1)
 LOOSE = {
@@ -546,6 +602,10 @@ LOOSE = {
     'nativeVITA/ui/gadget/GadgetGarren/textures/Gadgetgarren_CO.tex': labels(((259, 66, 336, 97), 'AP Cost', replace(GADGET, font='timesbi.ttf'))),
     'nativeVITA/ui/gadget/GadgetIbuki/textures/GadgetIbuki_CO.tex': labels(((162, 32, 220, 62), 'Stones', replace(GADGET, outline=(15, 20, 60)))),
     'nativeVITA/ui/gadget/GadgetBirth/textures/gadgetbirth_CO.tex': labels(((415, 2, 449, 30), '', GADGET)),
+    RESULT_DIR + 'ResultBasic/textures/Result_CO.tex': seconds,     # same layout as ui/result.fpk 0192
+    ROAD_DIR + 'riderroadresult_01_CO.tex': ROAD_LABELS,
+    ROAD_DIR + 'riderroadresult_02_CO.tex': ribbons,
+    ROAD_DIR + 'Parameter_CO.tex': ROAD_STATS,
 }
 
 
@@ -601,7 +661,7 @@ def main():
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(f.build())
         print(f'{rel}: {len(edits)} textures')
-    if not a.only or 'gadget' in a.only:
+    if not a.only or a.only in ('gadget', 'loose'):
         for rel, edit in LOOSE.items():
             data, img = patch_gxt(game_file(rel).read_bytes(), edit)
             dst = a.out / rel
@@ -609,7 +669,7 @@ def main():
             dst.write_bytes(data)
             if a.preview:
                 img.save(a.preview / (Path(rel).stem + '.png'))
-        print(f'loose gadget textures: {len(LOOSE)}')
+        print(f'loose textures: {len(LOOSE)}')
 
 
 if __name__ == '__main__':
